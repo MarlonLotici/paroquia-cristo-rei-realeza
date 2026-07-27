@@ -1,0 +1,47 @@
+{
+  "kind": "singleType",
+  "collectionName": "dizimos",
+  "info": {
+    "singularName": "dizimo",
+    "pluralName": "dizimos",
+    "displayName": "Dízimo",
+    "description": "Informações de dízimo e ofertas (PIX e dados bancários)"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "titulo": {
+      "type": "string",
+      "default": "Dízimo e Ofertas"
+    },
+    "texto": {
+      "type": "richtext"
+    },
+    "pixChave": {
+      "type": "string"
+    },
+    "pixTipo": {
+      "type": "enumeration",
+      "enum": ["CPF", "CNPJ", "E-mail", "Telefone", "Aleatória"]
+    },
+    "beneficiario": {
+      "type": "string"
+    },
+    "banco": {
+      "type": "string"
+    },
+    "agencia": {
+      "type": "string"
+    },
+    "conta": {
+      "type": "string"
+    },
+    "qrCode": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

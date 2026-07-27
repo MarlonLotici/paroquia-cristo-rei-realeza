@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "horarios_missa",
+  "info": {
+    "singularName": "horario-missa",
+    "pluralName": "horarios-missa",
+    "displayName": "Horário de Missa",
+    "description": "Horários de missas e celebrações"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "diaSemana": {
+      "type": "enumeration",
+      "enum": [
+        "Domingo",
+        "Segunda-feira",
+        "Terça-feira",
+        "Quarta-feira",
+        "Quinta-feira",
+        "Sexta-feira",
+        "Sábado"
+      ],
+      "required": true
+    },
+    "horario": {
+      "type": "string",
+      "required": true
+    },
+    "tipo": {
+      "type": "string"
+    },
+    "localTexto": {
+      "type": "string"
+    },
+    "observacao": {
+      "type": "string"
+    },
+    "ordem": {
+      "type": "integer",
+      "default": 0
+    },
+    "capela": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::capela.capela",
+      "inversedBy": "horarios"
+    }
+  }
+}

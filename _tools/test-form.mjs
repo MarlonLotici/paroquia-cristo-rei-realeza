@@ -1,0 +1,12 @@
+import puppeteer from "puppeteer-core";
+const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const b = await puppeteer.launch({ executablePath: CHROME, headless: "new", args:["--no-sandbox"] });
+const p = await b.newPage();
+await p.goto("http://localhost:3000/encomendar-missa", { waitUntil: "networkidle0" });
+await p.type('input[name="nomeSolicitante"]', "Maria Teste Puppeteer");
+await p.type('input[name="telefone"]', "(46) 98888-7777");
+await p.type('textarea[name="intencao"]', "Em ação de graças pela família");
+await p.click('button[type="submit"]');
+await p.waitForFunction(() => document.body.innerText.includes("enviado com sucesso"), { timeout: 15000 });
+console.log("SUCESSO: mensagem de confirmação apareceu");
+await b.close();

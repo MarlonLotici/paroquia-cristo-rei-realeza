@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "capelas",
+  "info": {
+    "singularName": "capela",
+    "pluralName": "capelas",
+    "displayName": "Capela / Comunidade",
+    "description": "Capelas e comunidades da paróquia"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nome": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "nome",
+      "required": true
+    },
+    "endereco": {
+      "type": "string"
+    },
+    "bairro": {
+      "type": "string"
+    },
+    "latitude": {
+      "type": "decimal"
+    },
+    "longitude": {
+      "type": "decimal"
+    },
+    "foto": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "responsavel": {
+      "type": "string"
+    },
+    "telefone": {
+      "type": "string"
+    },
+    "ehMatriz": {
+      "type": "boolean",
+      "default": false
+    },
+    "ordem": {
+      "type": "integer",
+      "default": 0
+    },
+    "horarios": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::horario-missa.horario-missa",
+      "mappedBy": "capela"
+    }
+  }
+}

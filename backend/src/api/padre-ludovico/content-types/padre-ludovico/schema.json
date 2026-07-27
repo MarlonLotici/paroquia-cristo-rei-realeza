@@ -1,0 +1,66 @@
+{
+  "kind": "singleType",
+  "collectionName": "padre_ludovico",
+  "info": {
+    "singularName": "padre-ludovico",
+    "pluralName": "padre-ludovicos",
+    "displayName": "Padre Ludovico",
+    "description": "Biografia e homenagem ao Padre Ludovico Redin, organizada em blocos"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nome": {
+      "type": "string",
+      "default": "Padre Ludovico Redin"
+    },
+    "subtitulo": {
+      "type": "string"
+    },
+    "tituloDestaque": {
+      "type": "string"
+    },
+    "resumo": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "foto": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "desbravadorTitulo": {
+      "type": "string",
+      "default": "O Espírito Desbravador e Realizador"
+    },
+    "desbravadorTexto": {
+      "type": "richtext"
+    },
+    "bencaoTitulo": {
+      "type": "string",
+      "default": "A Bênção contra os Temporais"
+    },
+    "bencaoTexto": {
+      "type": "richtext"
+    },
+    "legadoTitulo": {
+      "type": "string",
+      "default": "O Legado Vivo: Centro Juvenil Padre Ludovico Redin"
+    },
+    "legadoTexto": {
+      "type": "richtext"
+    },
+    "encerramentoTitulo": {
+      "type": "string",
+      "default": "Gratidão Eterna"
+    },
+    "encerramentoTexto": {
+      "type": "richtext"
+    },
+    "citacao": {
+      "type": "text"
+    }
+  }
+}

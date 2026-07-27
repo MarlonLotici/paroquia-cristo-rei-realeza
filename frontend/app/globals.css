@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/*
+  Design system — Paróquia Cristo Rei
+  Paleta clara e serena: branco / off-white + verde claro (sage) e dourado.
+  Site sempre em tema claro (sem dark mode).
+*/
+
+@theme {
+  /* Cores da marca — branco dominante, verde vivo, vermelho como detalhe */
+  --color-creme: #fbfaf6;
+  --color-creme-2: #f1eee4;
+
+  /* Verde mais vivo e nobre */
+  --color-verde: #1f9d55;
+  --color-verde-escuro: #0f5e34;
+  --color-verde-claro: #d7efdf;
+  --color-verde-suave: #eaf6ee;
+
+  /* Vermelho litúrgico (usado com parcimônia) */
+  --color-vermelho: #b4232a;
+  --color-vermelho-escuro: #8f1a20;
+  --color-vermelho-suave: #fbecec;
+
+  /* Pergaminho (detalhe quente / bordas) */
+  --color-pergaminho: #f5ecd6;
+  --color-pergaminho-2: #efe2c4;
+  --color-pergaminho-borda: #d9c493;
+  --color-dourado: #b8922f;
+  --color-dourado-claro: #e6cf94;
+  --color-dourado-suave: #f6efdd;
+
+  --color-tinta: #2b2b28;
+  --color-tinta-suave: #585850;
+  --color-linha: #e8e4d8;
+
+  /* Tipografia (mapeada às fontes do next/font em layout.tsx) */
+  --font-serif: var(--font-titulo), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-corpo), system-ui, -apple-system, sans-serif;
+
+  /* Container */
+  --breakpoint-xs: 30rem;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #2c2c2a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Nunca permitir rolagem horizontal da página */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Indicador de "role para baixo" */
+@keyframes bounce-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+.animate-bounce-down { animation: bounce-down 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-bounce-down { animation: none; }
+}
+
+/* Títulos usam a serifada elegante */
+h1, h2, h3, h4, .font-titulo {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+/* Utilitário: container central com respiro */
+.container-site {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Animação de entrada suave (fade + subida) usada pelo <Reveal> */
+@keyframes revelar {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* Só esconde quando há JavaScript (progressive enhancement):
+   sem JS, o conteúdo permanece visível. */
+@media (scripting: enabled) {
+  .reveal-hidden { opacity: 0; }
+  .reveal-in { animation: revelar 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal-hidden { opacity: 1; }
+  .reveal-in { animation: none; }
+}
+
+/* Esconde barra de rolagem horizontal dos carrosséis mantendo o swipe */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/*
+  Estilo "pergaminho": fundo levemente texturizado e borda dupla dourada,
+  lembrando um documento antigo. Usado em cards de orações/curiosidades.
+*/
+.pergaminho {
+  background-color: var(--color-pergaminho);
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(184, 146, 47, 0.06) 0, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(140, 90, 20, 0.07) 0, transparent 40%);
+  border: 1px solid var(--color-pergaminho-borda);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.55),
+    inset 0 0 0 4px var(--color-pergaminho-borda),
+    0 8px 24px rgba(90, 70, 20, 0.10);
+  border-radius: 0.5rem;
+}
+.pergaminho-claro {
+  background-color: #fbf6ea;
+  border: 1px solid var(--color-pergaminho-borda);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6), inset 0 0 0 3px rgba(217, 196, 147, 0.7);
+  border-radius: 0.5rem;
+}
+/* Divisória decorativa com traço dourado esmaecido */
+.linha-ornada {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-pergaminho-borda), transparent);
+}

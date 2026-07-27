@@ -1,0 +1,44 @@
+{
+  "kind": "singleType",
+  "collectionName": "carismaticos",
+  "info": {
+    "singularName": "carismaticos",
+    "pluralName": "carismaticos-lista",
+    "displayName": "Carismáticos",
+    "description": "Página do grupo de Renovação Carismática Católica"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "titulo": {
+      "type": "string",
+      "default": "Renovação Carismática Católica"
+    },
+    "resumo": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "texto": {
+      "type": "richtext"
+    },
+    "diaEncontro": {
+      "type": "string"
+    },
+    "horario": {
+      "type": "string"
+    },
+    "local": {
+      "type": "string"
+    },
+    "contato": {
+      "type": "string"
+    },
+    "foto": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

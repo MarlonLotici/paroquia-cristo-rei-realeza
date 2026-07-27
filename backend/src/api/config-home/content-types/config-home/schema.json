@@ -1,0 +1,56 @@
+{
+  "kind": "singleType",
+  "collectionName": "config_home",
+  "info": {
+    "singularName": "config-home",
+    "pluralName": "config-homes",
+    "displayName": "Configurações do Site",
+    "description": "Textos do cabeçalho, redes sociais e contato geral"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "heroTitulo": {
+      "type": "string",
+      "default": "Paróquia Cristo Rei"
+    },
+    "heroFrase": {
+      "type": "text",
+      "default": "Uma comunidade de fé, esperança e amor em Realeza."
+    },
+    "heroCtaTexto": {
+      "type": "string",
+      "default": "Ver horários de missa"
+    },
+    "heroCtaLink": {
+      "type": "string",
+      "default": "/horarios"
+    },
+    "youtubeCanalId": {
+      "type": "string"
+    },
+    "instagram": {
+      "type": "string"
+    },
+    "facebook": {
+      "type": "string"
+    },
+    "youtube": {
+      "type": "string"
+    },
+    "whatsapp": {
+      "type": "string"
+    },
+    "telefone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "endereco": {
+      "type": "text"
+    }
+  }
+}

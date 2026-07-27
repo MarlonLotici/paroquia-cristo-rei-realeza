@@ -1,0 +1,38 @@
+{
+  "kind": "collectionType",
+  "collectionName": "fotos_galeria",
+  "info": {
+    "singularName": "foto-galeria",
+    "pluralName": "foto-galerias",
+    "displayName": "Foto da Galeria",
+    "description": "Fotos e vídeos da galeria da comunidade (aparece na home e na galeria)"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "legenda": {
+      "type": "string"
+    },
+    "arquivo": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images", "videos"]
+    },
+    "capa": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "destaque": {
+      "type": "boolean",
+      "default": false
+    },
+    "ordem": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

@@ -1,0 +1,20 @@
+import puppeteer from "puppeteer-core";
+const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const b = await puppeteer.launch({ executablePath: CHROME, headless: "new", args:["--no-sandbox"] });
+const p = await b.newPage();
+await p.setViewport({ width: 390, height: 800 });
+await p.goto("http://localhost:3000/", { waitUntil: "networkidle0" });
+const r = await p.evaluate(() => {
+  const out = {};
+  const h1 = document.querySelector("h1");
+  const para = h1?.parentElement?.querySelector("p");
+  const wrap = h1?.parentElement;
+  const cont = wrap?.parentElement;
+  const m = (el) => el ? { w: Math.round(el.getBoundingClientRect().width), left: Math.round(el.getBoundingClientRect().left), right: Math.round(el.getBoundingClientRect().right) } : null;
+  out.innerW = window.innerWidth;
+  out.h1 = m(h1); out.para = m(para); out.wrapper = m(wrap); out.container = m(cont);
+  out.h1text = h1?.textContent;
+  return out;
+});
+console.log(JSON.stringify(r, null, 1));
+await b.close();

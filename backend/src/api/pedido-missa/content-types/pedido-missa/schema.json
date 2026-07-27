@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pedidos_missa",
+  "info": {
+    "singularName": "pedido-missa",
+    "pluralName": "pedidos-missa",
+    "displayName": "Pedido de Missa",
+    "description": "Solicitações de intenção de missa enviadas pelo formulário do site"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nomeSolicitante": {
+      "type": "string",
+      "required": true
+    },
+    "telefone": {
+      "type": "string",
+      "required": true
+    },
+    "intencao": {
+      "type": "text",
+      "required": true
+    },
+    "dataDesejada": {
+      "type": "date"
+    },
+    "observacao": {
+      "type": "text"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["novo", "em_andamento", "concluido"],
+      "default": "novo"
+    }
+  }
+}

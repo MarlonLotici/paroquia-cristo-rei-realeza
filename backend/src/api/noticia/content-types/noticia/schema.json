@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "noticias",
+  "info": {
+    "singularName": "noticia",
+    "pluralName": "noticias",
+    "displayName": "Notícia",
+    "description": "Notícias e avisos da paróquia"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "titulo": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "titulo",
+      "required": true
+    },
+    "resumo": {
+      "type": "text",
+      "maxLength": 300
+    },
+    "conteudo": {
+      "type": "richtext"
+    },
+    "capa": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "data": {
+      "type": "date",
+      "required": true
+    },
+    "destaque": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

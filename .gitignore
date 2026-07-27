@@ -1,0 +1,21 @@
+# Ferramentas locais do Claude Code / IDE (não faz parte do projeto)
+.claude/
+
+# Dependências (cada subprojeto tem node_modules próprio)
+node_modules/
+**/node_modules/
+
+# Segredos — nunca versionar
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Scratch/temp
+*.tmp
