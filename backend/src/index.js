@@ -365,8 +365,9 @@ async function atualizarBlocosPadreLudovico(strapi) {
 }
 
 // Pasta com as fotos/vídeos já otimizados (gerados por _tools/optimize-galeria.mjs),
-// dentro do monorepo, no public do frontend — usada só para o seed inicial.
-const FRONTEND_GALERIA_DIR = path.join(__dirname, '..', '..', 'frontend', 'public', 'media', 'galeria');
+// copiados para dentro do backend (não do frontend) para que o seed funcione
+// também em produção — no Railway só a pasta backend/ é enviada ao servidor.
+const FRONTEND_GALERIA_DIR = path.join(__dirname, '..', 'data', 'seed-media', 'galeria');
 
 // Faz upload de um arquivo para a Media Library do Strapi e retorna a entrada criada.
 async function uploadParaMediaLibrary(strapi, filePath, mimetype) {

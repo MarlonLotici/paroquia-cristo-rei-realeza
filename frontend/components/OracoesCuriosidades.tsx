@@ -16,10 +16,10 @@ export function OracoesCuriosidades({
   const ir = (d: number) => setI((v) => (v + d + total) % total);
 
   return (
-    <div className="grid lg:grid-cols-2 gap-6">
-      {/* Esquerda: carrossel de orações (pergaminho) */}
+    <div className="flex flex-col gap-6">
+      {/* Carrossel de orações (pergaminho) */}
       {atual && (
-        <div className="pergaminho p-7 md:p-9 flex flex-col min-h-[340px]">
+        <div className="pergaminho p-7 md:p-9 flex flex-col min-h-[280px]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-[0.18em] text-vermelho">
               Oração
@@ -65,8 +65,8 @@ export function OracoesCuriosidades({
         </div>
       )}
 
-      {/* Direita: 6 caixinhas de curiosidades */}
-      <div className="grid grid-cols-2 gap-4">
+      {/* 6 caixinhas de curiosidades */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
         {curiosidades.slice(0, 6).map((c) => (
           <div
             key={c.id}
