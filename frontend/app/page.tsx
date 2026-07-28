@@ -27,6 +27,11 @@ import { Marquee } from "@/components/Marquee";
 
 export const revalidate = 60;
 
+function paragrafos(texto?: string | null): string[] {
+  if (!texto) return [];
+  return texto.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+}
+
 function paraItemGaleria(f: FotoGaleria): ItemGaleria | null {
   const ehVideo = (f.arquivo?.mime ?? "").startsWith("video");
   const src = mediaUrl(f.arquivo?.url);
@@ -91,7 +96,7 @@ export default async function HomePage() {
 
       {/* História da Paróquia — mosaico de fotos da comunidade */}
       <section className="container-site py-16 md:py-24">
-        <div className="grid md:grid-cols-2 gap-10 md:gap-14 items-center">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-14 items-start">
           <Reveal>
             {fotosParaMosaico.length >= 5 ? (
               <GaleriaMosaico itens={fotosParaMosaico} />
@@ -110,9 +115,31 @@ export default async function HomePage() {
           </Reveal>
           <Reveal delay={120}>
             <SectionHeading kicker="Nossa Paróquia" titulo={historia?.titulo ?? "Nossa História"} />
-            <RichText texto={historia?.resumo} className="mt-6" />
+            {(() => {
+              const [primeiro, segundo] = paragrafos(historia?.introTexto);
+              return (
+                <>
+                  {primeiro && (
+                    <p className="mt-6 text-lg font-titulo italic text-verde-escuro leading-snug">
+                      {primeiro}
+                    </p>
+                  )}
+                  {segundo && (
+                    <p className="mt-4 text-tinta-suave leading-relaxed">{segundo}</p>
+                  )}
+                </>
+              );
+            })()}
+            {historia?.marcoTitulo && (
+              <p className="mt-4 text-tinta-suave leading-relaxed">
+                Em <strong className="text-verde-escuro">{historia.marcoAno}</strong>, um novo
+                capítulo começou com{" "}
+                {historia.marcoTitulo.charAt(0).toLowerCase() + historia.marcoTitulo.slice(1)} —
+                uma parceria que moldou a vida espiritual e educacional de toda a cidade.
+              </p>
+            )}
             <Botao href="/historia" variante="contorno" className="mt-8">
-              Conhecer nossa história
+              Conhecer nossa história completa
             </Botao>
           </Reveal>
         </div>
