@@ -5,11 +5,11 @@ export default function NotFound() {
   return (
     <section className="container-site py-24 md:py-32 text-center">
       <Image
-        src="/media/logo-paroquia.png"
+        src="/media/medalhao-paroquia.png"
         alt="Paróquia Cristo Rei"
-        width={476}
+        width={161}
         height={164}
-        className="h-14 w-auto mx-auto"
+        className="h-20 w-auto mx-auto"
       />
       <p className="mt-6 text-sm font-semibold uppercase tracking-[0.18em] text-vermelho">
         Página não encontrada

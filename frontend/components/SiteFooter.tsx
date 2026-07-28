@@ -25,14 +25,20 @@ export async function SiteFooter() {
       <div className="container-site py-14 grid gap-10 md:grid-cols-4">
         {/* Marca */}
         <div className="md:col-span-2">
-          <div className="inline-block bg-white rounded-xl px-4 py-2.5">
+          <div className="flex items-center gap-3">
             <Image
-              src="/media/logo-paroquia.png"
-              alt="Paróquia Cristo Rei de Realeza/PR"
-              width={476}
+              src="/media/medalhao-paroquia.png"
+              alt="Paróquia Cristo Rei"
+              width={161}
               height={164}
-              className="h-9 w-auto"
+              className="h-14 w-auto"
             />
+            <div>
+              <p className="font-titulo text-xl font-semibold text-white">
+                Paróquia Cristo Rei
+              </p>
+              <p className="text-sm text-white/70">Realeza · Paraná</p>
+            </div>
           </div>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-white/75">
             Uma comunidade de fé, esperança e amor. Acompanhe nossas

@@ -14,9 +14,9 @@ export function FundoIgreja() {
         alt=""
         fill
         sizes="100vw"
-        className="object-cover opacity-[0.07]"
+        className="object-cover opacity-[0.16]"
       />
-      <div className="absolute inset-0 bg-white/70" />
+      <div className="absolute inset-0 bg-white/40" />
     </>
   );
 }

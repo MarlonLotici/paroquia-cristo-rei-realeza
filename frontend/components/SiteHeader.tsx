@@ -33,15 +33,23 @@ export function SiteHeader() {
     >
       <div className="container-site flex items-center justify-between h-16 md:h-20">
         {/* Logo */}
-        <Link href="/" className="flex items-center shrink-0">
+        <Link href="/" className="flex items-center gap-3 shrink-0">
           <Image
-            src="/media/logo-paroquia.png"
-            alt="Paróquia Cristo Rei de Realeza/PR"
-            width={476}
+            src="/media/medalhao-paroquia.png"
+            alt="Paróquia Cristo Rei"
+            width={161}
             height={164}
             priority
-            className="h-9 md:h-11 w-auto"
+            className="h-11 md:h-14 w-auto"
           />
+          <span className="leading-tight">
+            <span className="block font-titulo text-lg md:text-xl text-verde-escuro font-semibold">
+              Paróquia Cristo Rei
+            </span>
+            <span className="block text-[11px] md:text-xs tracking-wide text-tinta-suave uppercase">
+              Realeza · Paraná
+            </span>
+          </span>
         </Link>
 
         {/* Navegação desktop */}
