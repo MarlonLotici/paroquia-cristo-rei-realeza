@@ -23,6 +23,7 @@ import { GaleriaMosaico, GaleriaGrade, type ItemGaleria } from "@/components/Gal
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading, Botao, RichText } from "@/components/ui";
 import { DivisoriaAraucaria } from "@/components/decor";
+import { Marquee } from "@/components/Marquee";
 
 export const revalidate = 60;
 
@@ -120,9 +121,9 @@ export default async function HomePage() {
       {/* Padre Ludovico + Orações/Curiosidades — lado a lado */}
       <section className="bg-verde-suave">
         <div className="container-site py-16 md:py-24">
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-8 items-start">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-8 items-stretch">
             {/* Padre Ludovico (compacto) */}
-            <Reveal>
+            <Reveal className="h-full flex flex-col justify-center">
               <span className="inline-block text-xs font-semibold uppercase tracking-[0.18em] text-vermelho mb-2">
                 Memória e Gratidão
               </span>
@@ -175,6 +176,8 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      <Marquee />
 
       {/* Notícias recentes */}
       {noticias && noticias.length > 0 && (
