@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { NAV } from "./nav-links";
-import { BrasaoCristoRei } from "./BrasaoCristoRei";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -33,16 +33,15 @@ export function SiteHeader() {
     >
       <div className="container-site flex items-center justify-between h-16 md:h-20">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
-          <BrasaoCristoRei className="w-9 h-9 md:w-11 md:h-11 text-verde shrink-0" />
-          <span className="leading-tight">
-            <span className="block font-titulo text-lg md:text-xl text-verde-escuro font-semibold">
-              Paróquia Cristo Rei
-            </span>
-            <span className="block text-[11px] md:text-xs tracking-wide text-tinta-suave uppercase">
-              Realeza · Paraná
-            </span>
-          </span>
+        <Link href="/" className="flex items-center shrink-0">
+          <Image
+            src="/media/logo-paroquia.png"
+            alt="Paróquia Cristo Rei de Realeza/PR"
+            width={476}
+            height={164}
+            priority
+            className="h-9 md:h-11 w-auto"
+          />
         </Link>
 
         {/* Navegação desktop */}

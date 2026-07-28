@@ -1,6 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getConfig, getContato } from "@/lib/strapi";
-import { BrasaoCristoRei } from "./BrasaoCristoRei";
 import { NAV } from "./nav-links";
 
 export async function SiteFooter() {
@@ -25,14 +25,14 @@ export async function SiteFooter() {
       <div className="container-site py-14 grid gap-10 md:grid-cols-4">
         {/* Marca */}
         <div className="md:col-span-2">
-          <div className="flex items-center gap-3">
-            <BrasaoCristoRei className="w-11 h-11 text-white" />
-            <div>
-              <p className="font-titulo text-xl font-semibold text-white">
-                Paróquia Cristo Rei
-              </p>
-              <p className="text-sm text-white/70">Realeza · Paraná</p>
-            </div>
+          <div className="inline-block bg-white rounded-xl px-4 py-2.5">
+            <Image
+              src="/media/logo-paroquia.png"
+              alt="Paróquia Cristo Rei de Realeza/PR"
+              width={476}
+              height={164}
+              className="h-9 w-auto"
+            />
           </div>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-white/75">
             Uma comunidade de fé, esperança e amor. Acompanhe nossas

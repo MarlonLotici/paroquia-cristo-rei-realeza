@@ -1,10 +1,9 @@
-import Image from "next/image";
 import { Botao } from "./ui";
 
 /**
  * Cabeçalho principal da home: vídeo animado (Cristo Rei) como fundo,
- * com overlay claro para legibilidade. No mobile mostramos apenas o
- * poster estático (economia de dados em 4G).
+ * com overlay claro para legibilidade. Roda também no mobile (o poster
+ * webp fica só como fallback enquanto o vídeo carrega).
  */
 export function Hero({
   titulo,
@@ -19,9 +18,9 @@ export function Hero({
 }) {
   return (
     <section className="relative w-full h-[72vh] min-h-[460px] max-h-[720px] overflow-hidden">
-      {/* Vídeo (desktop/tablet) — enquadrado no topo p/ mostrar o rosto e os anjos */}
+      {/* Vídeo — enquadrado no topo p/ mostrar o rosto e os anjos (também no mobile) */}
       <video
-        className="hidden sm:block absolute inset-0 w-full h-full object-cover object-[50%_18%]"
+        className="absolute inset-0 w-full h-full object-cover object-[50%_18%]"
         autoPlay
         muted
         loop
@@ -30,16 +29,6 @@ export function Hero({
       >
         <source src="/media/header.mp4" type="video/mp4" />
       </video>
-
-      {/* Poster estático (mobile) */}
-      <Image
-        src="/media/header-poster.webp"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="sm:hidden object-cover object-[50%_15%]"
-      />
 
       {/* Overlays: escurece levemente o topo p/ o header e gradiente claro embaixo */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/10 to-verde-escuro/40" />

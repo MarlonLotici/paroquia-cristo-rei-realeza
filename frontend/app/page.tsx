@@ -24,6 +24,7 @@ import { Reveal } from "@/components/Reveal";
 import { SectionHeading, Botao, RichText } from "@/components/ui";
 import { DivisoriaAraucaria } from "@/components/decor";
 import { Marquee } from "@/components/Marquee";
+import { FundoIgreja } from "@/components/FundoIgreja";
 
 export const revalidate = 60;
 
@@ -95,7 +96,9 @@ export default async function HomePage() {
       )}
 
       {/* História da Paróquia — mosaico de fotos da comunidade */}
-      <section className="container-site py-16 md:py-24">
+      <section className="relative overflow-hidden">
+        <FundoIgreja />
+        <div className="container-site py-16 md:py-24 relative z-10">
         <div className="grid md:grid-cols-2 gap-10 md:gap-14 items-start">
           <Reveal>
             {fotosParaMosaico.length >= 5 ? (
@@ -142,6 +145,7 @@ export default async function HomePage() {
               Conhecer nossa história completa
             </Botao>
           </Reveal>
+        </div>
         </div>
       </section>
 
@@ -208,8 +212,9 @@ export default async function HomePage() {
 
       {/* Notícias recentes */}
       {noticias && noticias.length > 0 && (
-        <section className="bg-creme">
-          <div className="container-site py-16 md:py-24">
+        <section className="relative overflow-hidden bg-creme">
+          <FundoIgreja />
+          <div className="container-site py-16 md:py-24 relative z-10">
             <Reveal>
               <div className="flex items-end justify-between gap-4 mb-8">
                 <SectionHeading kicker="Fique por dentro" titulo="Notícias e Avisos" />
@@ -251,6 +256,40 @@ export default async function HomePage() {
           </Reveal>
         </section>
       )}
+
+      {/* Crédito e redes da Pascom Realeza (produz as lives/vídeos) */}
+      <section className="bg-verde-suave">
+        <div className="container-site py-16 md:py-20">
+          <div className="grid sm:grid-cols-2 gap-10 md:gap-14 items-center max-w-4xl mx-auto">
+            <Reveal className="text-center sm:text-left">
+              <Image
+                src="/media/logo-pascom.png"
+                alt="Pascom Realeza — Pastoral da Comunicação"
+                width={310}
+                height={282}
+                className="h-16 w-auto mx-auto sm:mx-0"
+              />
+              <h2 className="mt-4 text-2xl md:text-3xl font-semibold text-verde-escuro">
+                Acompanhe a Pascom Realeza
+              </h2>
+              <p className="mt-3 text-tinta-suave leading-relaxed">
+                As lives das missas e os vídeos da nossa paróquia são produzidos
+                com carinho pela Pascom Realeza (Pastoral da Comunicação). Siga
+                as redes deles para não perder nenhuma celebração.
+              </p>
+            </Reveal>
+            <Reveal delay={80} className="flex justify-center">
+              <Image
+                src="/media/pascom-contatos.webp"
+                alt="Redes sociais da Pascom Realeza: Facebook, Instagram, YouTube, Threads, Kwai e TikTok — @pascomrealeza"
+                width={700}
+                height={1019}
+                className="w-full max-w-[280px] rounded-2xl shadow-lg"
+              />
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
       {/* Galeria da Comunidade */}
       {itensGaleria.length > 0 && (

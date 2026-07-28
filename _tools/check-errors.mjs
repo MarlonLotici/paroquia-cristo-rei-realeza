@@ -1,0 +1,13 @@
+import puppeteer from "puppeteer-core";
+const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+const b = await puppeteer.launch({ executablePath: CHROME, headless: "new", args:["--no-sandbox"] });
+const msgs = [];
+const p = await b.newPage();
+p.on("pageerror", e => msgs.push(`[pageerror] ${e.message}`));
+p.on("console", m => { if (m.type()==="error") msgs.push(`[console] ${m.text()}`); });
+await p.setViewport({ width: 1440, height: 900 });
+await p.goto("http://localhost:3000/", { waitUntil: "networkidle0", timeout: 60000 });
+await new Promise(r => setTimeout(r, 800));
+console.log("MSGS:", msgs.length);
+console.log(msgs.join("\n"));
+await b.close();

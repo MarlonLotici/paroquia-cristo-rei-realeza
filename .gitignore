@@ -19,3 +19,7 @@ desktop.ini
 
 # Scratch/temp
 *.tmp
+
+# Páginas salvas do navegador por engano (ex.: Ctrl+S numa pesquisa)
+*_files/
+* - Pesquisar.html
